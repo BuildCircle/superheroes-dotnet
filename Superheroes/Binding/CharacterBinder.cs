@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Superheroes.Model;
-
 namespace Superheroes.Binding
 {
     internal class CharacterBinder(ICharactersProvider charactersProvider) : IModelBinder

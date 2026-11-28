@@ -1,5 +1,3 @@
-using Superheroes.Model;
-
 namespace Superheroes.Services
 {
     internal class CharactersProvider(HttpClient client) : ICharactersProvider

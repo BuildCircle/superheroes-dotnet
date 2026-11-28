@@ -1,6 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using Superheroes.Model;
-
 namespace Superheroes.Validation
 {
     [AttributeUsage(AttributeTargets.Property)]

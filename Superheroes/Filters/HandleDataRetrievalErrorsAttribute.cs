@@ -1,7 +1,3 @@
-using System.Text.Json;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Filters;
-
 namespace Superheroes.Filters
 {
     internal class HandleDataRetrievalErrorsAttribute : ExceptionFilterAttribute

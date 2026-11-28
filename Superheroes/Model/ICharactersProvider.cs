@@ -1,4 +1,3 @@
-
 namespace Superheroes.Model
 {
     public interface ICharactersProvider

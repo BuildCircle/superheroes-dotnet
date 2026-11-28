@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Mvc.Filters;
-using Superheroes.Model;
-
 namespace Superheroes.Filters
 {
     internal class ApplyWeaknessAttribute : ActionFilterAttribute

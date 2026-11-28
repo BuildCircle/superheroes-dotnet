@@ -1,5 +1,3 @@
-using Superheroes.Model;
-
 namespace Superheroes.Tests
 {
     internal class FakeCharactersProvider : ICharactersProvider

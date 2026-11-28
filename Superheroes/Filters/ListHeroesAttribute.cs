@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Filters;
-using Superheroes.Model;
 using static Superheroes.Filters.ListHeroesAttribute;
 
 namespace Superheroes.Filters

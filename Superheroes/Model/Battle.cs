@@ -1,6 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using Superheroes.Validation;
-
 namespace Superheroes.Model
 {
     public class Battle

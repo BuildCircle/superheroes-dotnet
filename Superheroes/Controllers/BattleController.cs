@@ -1,7 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
-using Superheroes.Filters;
-using Superheroes.Model;
-
 namespace Superheroes.Controllers
 {
     [ApiController]

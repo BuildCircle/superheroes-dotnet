@@ -1,12 +1,3 @@
-using Xunit;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.AspNetCore.TestHost;
-using Shouldly;
-using System.Net.Http.Json;
-using Microsoft.Extensions.DependencyInjection;
-using Superheroes.Model;
-
 namespace Superheroes.Tests
 {
     public class HerosTests

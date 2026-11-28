@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
-using Superheroes.Binding;
-
 namespace Superheroes.Model
 {
     [ModelBinder(typeof(CharacterBinder))]

@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace Superheroes.Model
 {
     [JsonConverter(typeof(JsonStringEnumConverter<CharacterType>))]
