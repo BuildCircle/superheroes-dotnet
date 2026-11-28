@@ -11,6 +11,6 @@ internal class ApplyWeaknessAttribute : ActionFilterAttribute
             return;
         }
 
-        battle.Hero.Score--;
+        battle.Hero = battle.Hero with { Score = battle.Hero.Score - 1 };
     }
 }
