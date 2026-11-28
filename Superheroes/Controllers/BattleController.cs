@@ -32,6 +32,11 @@ namespace Superheroes.Controllers
                 }
             }
 
+            if(character1 is null || character2 is null)
+            {
+                return NotFound();
+            }
+
             if(character1.Score > character2.Score)
             {
                 return Ok(character1);

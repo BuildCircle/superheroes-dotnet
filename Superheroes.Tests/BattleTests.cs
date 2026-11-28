@@ -66,6 +66,41 @@ namespace Superheroes.Tests
             responseObject.Value<string>("name").ShouldBe("Batman");
         }
 
+        [Theory]
+        [InlineData("Unknown", "Joker")]
+        [InlineData("Batman", "Unknown")]
+        public async Task ReturnsNotFoundForUnknownCharacter(string hero, string villain)
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeResponse(new CharactersResponse
+            {
+                Items = new[]
+                {
+                    new CharacterResponse
+                    {
+                        Name = "Batman",
+                        Score = 8.3,
+                        Type = "hero"
+                    },
+                    new CharacterResponse
+                    {
+                        Name = "Joker",
+                        Score = 8.2,
+                        Type = "villain"
+                    }
+                }
+            });
+
+            var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
+
+            response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        }
+
         [Fact]
         public async Task DoesNotReuseCharactersFromPreviousBattle()
         {
