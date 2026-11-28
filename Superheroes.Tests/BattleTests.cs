@@ -75,6 +75,44 @@ public class BattleTests
         character!.Name.ShouldBe("Joker");
     }
 
+    [Fact]
+    public async Task DoesNotAccumulateWeaknessAcrossBattles()
+    {
+        var charactersProvider = new FakeCharactersProvider();
+
+        using var factory = new SuperheroesFactory(charactersProvider);
+
+        var client = factory.CreateClient();
+
+        charactersProvider.FakeResponse(new CharactersResponse
+        {
+            Items =
+            [
+                new CharacterResponse
+                {
+                    Name = "Batman",
+                    Score = 9.5,
+                    Type = CharacterType.Hero,
+                    Weakness = "Joker"
+                },
+                new CharacterResponse
+                {
+                    Name = "Joker",
+                    Score = 8.2,
+                    Type = CharacterType.Villain
+                }
+            ]
+        });
+
+        await client.GetAsync("battle?hero=Batman&villain=Joker");
+
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+
+        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
+
+        character!.Name.ShouldBe("Batman");
+    }
+
     [Theory]
     [InlineData("Unknown", "Joker", "Hero")]
     [InlineData("Batman", "Unknown", "Villain")]
