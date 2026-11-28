@@ -13,8 +13,8 @@ public class BattleTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -27,7 +27,7 @@ public class BattleTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
@@ -49,8 +49,8 @@ public class BattleTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -64,7 +64,7 @@ public class BattleTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
@@ -88,8 +88,8 @@ public class BattleTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -102,7 +102,7 @@ public class BattleTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
@@ -111,7 +111,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem!.Errors[field].ShouldBe(new[] { "Unknown character 'Unknown'." });
+        problem!.Errors[field].ShouldBe(["Unknown character 'Unknown'."]);
     }
 
     [Theory]
@@ -129,8 +129,8 @@ public class BattleTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -143,7 +143,7 @@ public class BattleTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
@@ -152,7 +152,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem!.Errors[field].ShouldBe(new[] { $"Must be a {field}" });
+        problem!.Errors[field].ShouldBe([$"Must be a {field}"]);
     }
 
     [Theory]
@@ -170,8 +170,8 @@ public class BattleTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -184,7 +184,7 @@ public class BattleTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         var response = await client.GetAsync(uri);
@@ -193,7 +193,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem!.Errors[field].ShouldBe(new[] { $"The {field} field is required." });
+        problem!.Errors[field].ShouldBe([$"The {field} field is required."]);
     }
 
     [Fact]
@@ -269,8 +269,8 @@ public class BattleTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -283,7 +283,7 @@ public class BattleTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         await client.GetAsync("battle?hero=Batman&villain=Joker");

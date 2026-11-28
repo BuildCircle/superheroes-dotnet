@@ -13,8 +13,8 @@ public class HerosTests
 
         charactersProvider.FakeResponse(new CharactersResponse
         {
-            Items = new[]
-            {
+            Items =
+            [
                 new CharacterResponse
                 {
                     Name = "Batman",
@@ -27,13 +27,13 @@ public class HerosTests
                     Score = 8.2,
                     Type = CharacterType.Villain
                 }
-            }
+            ]
         });
 
         var response = await client.GetAsync("heroes");
 
         var heroes = await response.Content.ReadFromJsonAsync<CharacterResponse[]>();
 
-        heroes!.Select(h => h.Name).ShouldBe(new[] { "Batman" });
+        heroes!.Select(h => h.Name).ShouldBe(["Batman"]);
     }
 }
