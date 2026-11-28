@@ -16,7 +16,7 @@ namespace Superheroes.Controllers
                 return ValidationProblem();
             }
 
-            if(battle.Hero.Type != "hero" || battle.Villain.Type != "villain")
+            if(battle.Hero.Type != CharacterType.Hero || battle.Villain.Type != CharacterType.Villain)
             {
                 return BadRequest();
             }

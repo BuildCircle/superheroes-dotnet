@@ -46,13 +46,13 @@ namespace Superheroes.Tests
                     {
                         Name = "Batman",
                         Score = 8.3,
-                        Type = "hero"
+                        Type = CharacterType.Hero
                     },
                     new CharacterResponse
                     {
                         Name = "Joker",
                         Score = 8.2,
-                        Type = "villain"
+                        Type = CharacterType.Villain
                     }
                 }
             });
@@ -82,14 +82,14 @@ namespace Superheroes.Tests
                     {
                         Name = "Batman",
                         Score = 8.3,
-                        Type = "hero",
+                        Type = CharacterType.Hero,
                         Weakness = "Joker"
                     },
                     new CharacterResponse
                     {
                         Name = "Joker",
                         Score = 8.2,
-                        Type = "villain"
+                        Type = CharacterType.Villain
                     }
                 }
             });
@@ -121,13 +121,13 @@ namespace Superheroes.Tests
                     {
                         Name = "Batman",
                         Score = 8.3,
-                        Type = "hero"
+                        Type = CharacterType.Hero
                     },
                     new CharacterResponse
                     {
                         Name = "Joker",
                         Score = 8.2,
-                        Type = "villain"
+                        Type = CharacterType.Villain
                     }
                 }
             });
@@ -161,13 +161,13 @@ namespace Superheroes.Tests
                     {
                         Name = "Batman",
                         Score = 8.3,
-                        Type = "hero"
+                        Type = CharacterType.Hero
                     },
                     new CharacterResponse
                     {
                         Name = "Joker",
                         Score = 8.2,
-                        Type = "villain"
+                        Type = CharacterType.Villain
                     }
                 }
             });
@@ -198,13 +198,13 @@ namespace Superheroes.Tests
                     {
                         Name = "Batman",
                         Score = 8.3,
-                        Type = "hero"
+                        Type = CharacterType.Hero
                     },
                     new CharacterResponse
                     {
                         Name = "Joker",
                         Score = 8.2,
-                        Type = "villain"
+                        Type = CharacterType.Villain
                     }
                 }
             });
@@ -283,13 +283,13 @@ namespace Superheroes.Tests
                     {
                         Name = "Batman",
                         Score = 8.3,
-                        Type = "hero"
+                        Type = CharacterType.Hero
                     },
                     new CharacterResponse
                     {
                         Name = "Joker",
                         Score = 8.2,
-                        Type = "villain"
+                        Type = CharacterType.Villain
                     }
                 }
             });

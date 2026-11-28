@@ -14,7 +14,7 @@ namespace Superheroes.Controllers
         {
             var characters = await charactersProvider.GetCharactersAsync(ct);
 
-            return characters.Items.Where(c => c.Type == "hero").ToArray();
+            return characters.Items.Where(c => c.Type == CharacterType.Hero).ToArray();
         }
     }
 }
