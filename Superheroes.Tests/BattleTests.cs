@@ -66,6 +66,44 @@ namespace Superheroes.Tests
             responseObject.Value<string>("name").ShouldBe("Batman");
         }
 
+        [Fact]
+        public async Task HeroLosesPointAgainstWeakness()
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeResponse(new CharactersResponse
+            {
+                Items = new[]
+                {
+                    new CharacterResponse
+                    {
+                        Name = "Batman",
+                        Score = 8.3,
+                        Type = "hero",
+                        Weakness = "Joker"
+                    },
+                    new CharacterResponse
+                    {
+                        Name = "Joker",
+                        Score = 8.2,
+                        Type = "villain"
+                    }
+                }
+            });
+
+            var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+
+            var responseJson = await response.Content.ReadAsStringAsync();
+            var responseObject = JsonConvert.DeserializeObject<JObject>(responseJson);
+
+            responseObject.Value<string>("name").ShouldBe("Joker");
+        }
+
         [Theory]
         [InlineData("Unknown", "Joker")]
         [InlineData("Batman", "Unknown")]

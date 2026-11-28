@@ -42,7 +42,13 @@ namespace Superheroes.Controllers
                 return BadRequest();
             }
 
-            if(character1.Score > character2.Score)
+            var heroScore = character1.Score;
+            if(character1.Weakness == character2.Name)
+            {
+                heroScore--;
+            }
+
+            if(heroScore > character2.Score)
             {
                 return Ok(character1);
             }
