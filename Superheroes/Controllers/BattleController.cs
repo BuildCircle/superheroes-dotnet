@@ -6,49 +6,33 @@ using Superheroes.Model;
 namespace Superheroes.Controllers
 {
     [Route("battle")]
-    public class BattleController(ICharactersProvider charactersProvider) : Controller
+    public class BattleController : Controller
     {
         [HandleDataRetrievalErrors]
-        public async Task<ActionResult<CharacterResponse>> GetAsync(string hero, string villain, CancellationToken ct)
+        public ActionResult<CharacterResponse> Get(CharacterResponse hero, CharacterResponse villain)
         {
-            var characters = await charactersProvider.GetCharactersAsync(ct);
-            CharacterResponse character1 = null;
-            CharacterResponse character2 = null;
-
-            foreach(var character in characters.Items)
-            {
-                if(character.Name == hero)
-                {
-                    character1 = character;
-                }
-                if(character.Name == villain)
-                {
-                    character2 = character;
-                }
-            }
-
-            if(character1 is null || character2 is null)
+            if(hero is null || villain is null)
             {
                 return NotFound();
             }
 
-            if(character1.Type != "hero" || character2.Type != "villain")
+            if(hero.Type != "hero" || villain.Type != "villain")
             {
                 return BadRequest();
             }
 
-            var heroScore = character1.Score;
-            if(character1.Weakness == character2.Name)
+            var heroScore = hero.Score;
+            if(hero.Weakness == villain.Name)
             {
                 heroScore--;
             }
 
-            if(heroScore > character2.Score)
+            if(heroScore > villain.Score)
             {
-                return character1;
+                return hero;
             }
 
-            return character2;
+            return villain;
         }
     }
 }

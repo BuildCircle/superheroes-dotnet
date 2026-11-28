@@ -1,0 +1,26 @@
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Superheroes.Model;
+
+namespace Superheroes.Binding
+{
+    internal class CharacterBinder(ICharactersProvider charactersProvider) : IModelBinder
+    {
+        async Task IModelBinder.BindModelAsync(ModelBindingContext bindingContext)
+        {
+            var name = bindingContext.ValueProvider.GetValue(bindingContext.ModelName).FirstValue;
+            if (name is null)
+            {
+                return;
+            }
+
+            var characters = await charactersProvider.GetCharactersAsync(bindingContext.HttpContext.RequestAborted);
+            var character = characters.Items.FirstOrDefault(c => c.Name == name);
+            if (character is null)
+            {
+                return;
+            }
+
+            bindingContext.Result = ModelBindingResult.Success(character);
+        }
+    }
+}
