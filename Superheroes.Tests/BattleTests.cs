@@ -2,14 +2,6 @@ namespace Superheroes.Tests;
 
 public class BattleTests
 {
-    private class SuperheroesFactory(ICharactersProvider charactersProvider) : WebApplicationFactory<Program>
-    {
-        protected override void ConfigureWebHost(IWebHostBuilder builder)
-        {
-            builder.ConfigureTestServices(services => services.AddSingleton(charactersProvider));
-        }
-    }
-
     [Fact]
     public async Task CanGetHeros()
     {

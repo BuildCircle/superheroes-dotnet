@@ -7,8 +7,7 @@ public class HerosTests
     {
         var charactersProvider = new FakeCharactersProvider();
 
-        using var factory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(builder => builder.ConfigureTestServices(services => services.AddSingleton<ICharactersProvider>(charactersProvider)));
+        using var factory = new SuperheroesFactory(charactersProvider);
 
         var client = factory.CreateClient();
 
