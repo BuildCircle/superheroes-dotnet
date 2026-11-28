@@ -173,6 +173,54 @@ namespace Superheroes.Tests
         }
 
         [Fact]
+        public async Task ReturnsBadGatewayWhenCharactersUnavailable()
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeException(new HttpRequestException());
+
+            var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+
+            response.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
+        }
+
+        [Fact]
+        public async Task ReturnsBadGatewayWhenCharactersInvalid()
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeException(new System.Text.Json.JsonException());
+
+            var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+
+            response.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
+        }
+
+        [Fact]
+        public async Task ReturnsGatewayTimeoutWhenCharactersTimeOut()
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeException(new TaskCanceledException(null, new TimeoutException()));
+
+            var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+
+            response.StatusCode.ShouldBe(HttpStatusCode.GatewayTimeout);
+        }
+
+        [Fact]
         public async Task DoesNotReuseCharactersFromPreviousBattle()
         {
             var charactersProvider = new FakeCharactersProvider();

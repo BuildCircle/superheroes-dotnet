@@ -16,7 +16,20 @@ namespace Superheroes.Controllers
 
         public async Task<IActionResult> GetAsync(string hero, string villain, CancellationToken ct)
         {
-            var characters = await _charactersProvider.GetCharactersAsync(ct);
+            CharactersResponse characters;
+            try
+            {
+                characters = await _charactersProvider.GetCharactersAsync(ct);
+            }
+            catch (TaskCanceledException e) when (e.InnerException is TimeoutException)
+            {
+                return StatusCode(StatusCodes.Status504GatewayTimeout);
+            }
+            catch (Exception e) when (e is HttpRequestException or System.Text.Json.JsonException)
+            {
+                return StatusCode(StatusCodes.Status502BadGateway);
+            }
+
             CharacterResponse character1 = null;
             CharacterResponse character2 = null;
 
