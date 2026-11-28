@@ -12,7 +12,7 @@ namespace Superheroes.Tests
             _response = response;
         }
 
-        public Task<CharactersResponse> GetCharacters()
+        Task<CharactersResponse> ICharactersProvider.GetCharactersAsync(CancellationToken _)
         {
             return Task.FromResult(_response);
         }

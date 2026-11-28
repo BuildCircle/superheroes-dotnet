@@ -15,9 +15,9 @@ namespace Superheroes.Controllers
             _charactersProvider = charactersProvider;
         }
 
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> GetAsync(CancellationToken ct)
         {
-            var characters = await _charactersProvider.GetCharacters();
+            var characters = await _charactersProvider.GetCharactersAsync(ct);
 
             return Ok(characters.Items.Where(c => c.Type == "hero"));
         }

@@ -9,9 +9,9 @@ namespace Superheroes.Services
         private const string CharactersUri = "https://s3.eu-west-2.amazonaws.com/build-circle/characters.json";
         
 
-        public async Task<CharactersResponse> GetCharacters()
+        async Task<CharactersResponse> ICharactersProvider.GetCharactersAsync(CancellationToken ct)
         {
-            return await client.GetFromJsonAsync<CharactersResponse>(CharactersUri);
+            return await client.GetFromJsonAsync<CharactersResponse>(CharactersUri, ct);
         }
     }
 }

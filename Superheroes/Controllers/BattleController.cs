@@ -14,9 +14,9 @@ namespace Superheroes.Controllers
             _charactersProvider = charactersProvider;
         }
 
-        public async Task<IActionResult> Get(string hero, string villain)
+        public async Task<IActionResult> GetAsync(string hero, string villain, CancellationToken ct)
         {
-            var characters = await _charactersProvider.GetCharacters();
+            var characters = await _charactersProvider.GetCharactersAsync(ct);
             CharacterResponse character1 = null;
             CharacterResponse character2 = null;
 
