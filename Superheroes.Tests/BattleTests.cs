@@ -142,10 +142,11 @@ namespace Superheroes.Tests
         }
 
         [Theory]
-        [InlineData("Joker", "Joker")]
-        [InlineData("Batman", "Batman")]
-        [InlineData("Joker", "Batman")]
-        public async Task ReturnsBadRequestForWrongCharacterType(string hero, string villain)
+        [InlineData("Joker", "Joker", "Hero")]
+        [InlineData("Batman", "Batman", "Villain")]
+        [InlineData("Joker", "Batman", "Hero")]
+        [InlineData("Joker", "Batman", "Villain")]
+        public async Task ReturnsBadRequestForWrongCharacterType(string hero, string villain, string field)
         {
             var charactersProvider = new FakeCharactersProvider();
 
@@ -175,6 +176,10 @@ namespace Superheroes.Tests
             var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
 
             response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+
+            problem.Errors[field].ShouldBe(new[] { $"Must be a {field}" });
         }
 
         [Theory]

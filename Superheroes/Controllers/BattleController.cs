@@ -16,11 +16,6 @@ namespace Superheroes.Controllers
                 return ValidationProblem();
             }
 
-            if(battle.Hero.Type != CharacterType.Hero || battle.Villain.Type != CharacterType.Villain)
-            {
-                return BadRequest();
-            }
-
             var heroScore = battle.Hero.Score;
             if(battle.Hero.Weakness == battle.Villain.Name)
             {
