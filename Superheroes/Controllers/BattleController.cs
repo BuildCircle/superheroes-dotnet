@@ -14,7 +14,7 @@ namespace Superheroes.Controllers
             _charactersProvider = charactersProvider;
         }
 
-        public async Task<IActionResult> GetAsync(string hero, string villain, CancellationToken ct)
+        public async Task<ActionResult<CharacterResponse>> GetAsync(string hero, string villain, CancellationToken ct)
         {
             CharactersResponse characters;
             try
@@ -63,10 +63,10 @@ namespace Superheroes.Controllers
 
             if(heroScore > character2.Score)
             {
-                return Ok(character1);
+                return character1;
             }
 
-            return Ok(character2);
+            return character2;
         }
     }
 }

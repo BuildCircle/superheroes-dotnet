@@ -15,11 +15,11 @@ namespace Superheroes.Controllers
             _charactersProvider = charactersProvider;
         }
 
-        public async Task<IActionResult> GetAsync(CancellationToken ct)
+        public async Task<ActionResult<CharacterResponse[]>> GetAsync(CancellationToken ct)
         {
             var characters = await _charactersProvider.GetCharactersAsync(ct);
 
-            return Ok(characters.Items.Where(c => c.Type == "hero"));
+            return characters.Items.Where(c => c.Type == "hero").ToArray();
         }
     }
 }
