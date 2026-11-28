@@ -20,6 +20,21 @@ public class OpenApiTests
     }
 
     [Fact]
+    public async Task DescribesDocumentAndTags()
+    {
+        using var factory = new SuperheroesFactory(new FakeCharactersProvider());
+
+        var client = factory.CreateClient();
+
+        using var document = await JsonDocument.ParseAsync(await client.GetStreamAsync("openapi/v1.json"));
+
+        var root = document.RootElement;
+        root.GetProperty("info").GetProperty("title").GetString().ShouldBe("Superheroes API");
+        root.GetProperty("info").GetProperty("description").GetString().ShouldNotBeNullOrEmpty();
+        root.GetProperty("tags").EnumerateArray().ShouldAllBe(tag => !string.IsNullOrEmpty(tag.GetProperty("description").GetString()));
+    }
+
+    [Fact]
     public async Task ServesUi()
     {
         using var factory = new SuperheroesFactory(new FakeCharactersProvider());

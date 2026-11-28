@@ -2,12 +2,14 @@ namespace Superheroes.Model;
 
 public class Battle
 {
-    [Description("Name of the hero")]
+    /// <summary>Name of the hero.</summary>
+    /// <example>Batman</example>
     [BindRequired]
     [CharacterType(CharacterType.Hero)]
     public required CharacterResponse Hero { get; set; }
 
-    [Description("Name of the villain")]
+    /// <summary>Name of the villain.</summary>
+    /// <example>Joker</example>
     [BindRequired]
     [CharacterType(CharacterType.Villain)]
     public required CharacterResponse Villain { get; set; }
