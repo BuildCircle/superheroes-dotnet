@@ -1,6 +1,7 @@
 namespace Superheroes.Model;
 
 /// <summary>Side of a character.</summary>
+[Description("Side of a character.")]
 [JsonConverter(typeof(JsonStringEnumConverter<CharacterType>))]
 public enum CharacterType
 {
