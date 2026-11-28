@@ -101,6 +101,42 @@ namespace Superheroes.Tests
             response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
         }
 
+        [Theory]
+        [InlineData("Joker", "Joker")]
+        [InlineData("Batman", "Batman")]
+        [InlineData("Joker", "Batman")]
+        public async Task ReturnsBadRequestForWrongCharacterType(string hero, string villain)
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeResponse(new CharactersResponse
+            {
+                Items = new[]
+                {
+                    new CharacterResponse
+                    {
+                        Name = "Batman",
+                        Score = 8.3,
+                        Type = "hero"
+                    },
+                    new CharacterResponse
+                    {
+                        Name = "Joker",
+                        Score = 8.2,
+                        Type = "villain"
+                    }
+                }
+            });
+
+            var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
+
+            response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        }
+
         [Fact]
         public async Task DoesNotReuseCharactersFromPreviousBattle()
         {

@@ -37,6 +37,11 @@ namespace Superheroes.Controllers
                 return NotFound();
             }
 
+            if(character1.Type != "hero" || character2.Type != "villain")
+            {
+                return BadRequest();
+            }
+
             if(character1.Score > character2.Score)
             {
                 return Ok(character1);
