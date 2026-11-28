@@ -11,9 +11,9 @@ namespace Superheroes.Controllers
         [HandleDataRetrievalErrors]
         public ActionResult<CharacterResponse> Get(Battle battle)
         {
-            if(battle.Hero is null || battle.Villain is null)
+            if(!ModelState.IsValid)
             {
-                return NotFound();
+                return ValidationProblem();
             }
 
             if(battle.Hero.Type != "hero" || battle.Villain.Type != "villain")

@@ -17,6 +17,7 @@ namespace Superheroes.Binding
             var character = characters.Items.FirstOrDefault(c => c.Name == name);
             if (character is null)
             {
+                bindingContext.ModelState.TryAddModelError(bindingContext.ModelName, $"Unknown character '{name}'.");
                 return;
             }
 

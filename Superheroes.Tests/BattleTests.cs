@@ -1,5 +1,6 @@
 using Xunit;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using System.Threading.Tasks;
@@ -102,9 +103,9 @@ namespace Superheroes.Tests
         }
 
         [Theory]
-        [InlineData("Unknown", "Joker")]
-        [InlineData("Batman", "Unknown")]
-        public async Task ReturnsNotFoundForUnknownCharacter(string hero, string villain)
+        [InlineData("Unknown", "Joker", "Hero")]
+        [InlineData("Batman", "Unknown", "Villain")]
+        public async Task ReturnsBadRequestForUnknownCharacter(string hero, string villain, string field)
         {
             var charactersProvider = new FakeCharactersProvider();
 
@@ -133,7 +134,11 @@ namespace Superheroes.Tests
 
             var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
 
-            response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+            response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+
+            problem.Errors[field].ShouldBe(new[] { "Unknown character 'Unknown'." });
         }
 
         [Theory]
@@ -170,6 +175,47 @@ namespace Superheroes.Tests
             var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
 
             response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        }
+
+        [Theory]
+        [InlineData("battle?villain=Joker", "Hero")]
+        [InlineData("battle?hero=Batman", "Villain")]
+        [InlineData("battle", "Hero")]
+        [InlineData("battle", "Villain")]
+        public async Task ReturnsBadRequestForMissingCharacter(string uri, string field)
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            charactersProvider.FakeResponse(new CharactersResponse
+            {
+                Items = new[]
+                {
+                    new CharacterResponse
+                    {
+                        Name = "Batman",
+                        Score = 8.3,
+                        Type = "hero"
+                    },
+                    new CharacterResponse
+                    {
+                        Name = "Joker",
+                        Score = 8.2,
+                        Type = "villain"
+                    }
+                }
+            });
+
+            var response = await client.GetAsync(uri);
+
+            response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+
+            problem.Errors[field].ShouldBe(new[] { $"The {field} field is required." });
         }
 
         [Fact]
