@@ -11,14 +11,7 @@ namespace Superheroes.Controllers
         [HandleDataRetrievalErrors]
         [HandleModelValidationErrors(Order = 0)]
         [ApplyWeakness(Order = 1)]
-        public ActionResult<CharacterResponse> Get(Battle battle)
-        {
-            if(battle.Hero.Score > battle.Villain.Score)
-            {
-                return battle.Hero;
-            }
-
-            return battle.Villain;
-        }
+        [CalculateWinner(Order = 2)]
+        public void Get(Battle _) { }
     }
 }
