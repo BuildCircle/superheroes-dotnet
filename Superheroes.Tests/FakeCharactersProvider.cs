@@ -2,26 +2,26 @@ namespace Superheroes.Tests;
 
 internal class FakeCharactersProvider : ICharactersProvider
 {
-    CharactersResponse _response;
-    Exception _exception;
+    CharactersResponse response;
+    Exception exception;
     
     public void FakeResponse(CharactersResponse response)
     {
-        _response = response;
+        this.response = response;
     }
 
     public void FakeException(Exception exception)
     {
-        _exception = exception;
+        this.exception = exception;
     }
 
     Task<CharactersResponse> ICharactersProvider.GetCharactersAsync(CancellationToken _)
     {
-        if (_exception is not null)
+        if (exception is not null)
         {
-            return Task.FromException<CharactersResponse>(_exception);
+            return Task.FromException<CharactersResponse>(exception);
         }
 
-        return Task.FromResult(_response);
+        return Task.FromResult(response);
     }
 }
