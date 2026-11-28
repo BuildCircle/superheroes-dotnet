@@ -4,9 +4,9 @@ public class Battle
 {
     [Required]
     [CharacterType(CharacterType.Hero)]
-    public CharacterResponse Hero { get; set; }
+    public required CharacterResponse Hero { get; set; }
 
     [Required]
     [CharacterType(CharacterType.Villain)]
-    public CharacterResponse Villain { get; set; }
+    public required CharacterResponse Villain { get; set; }
 }

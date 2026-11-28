@@ -43,7 +43,7 @@ public class BattleTests
 
         var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
 
-        character.Name.ShouldBe("Batman");
+        character!.Name.ShouldBe("Batman");
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public class BattleTests
 
         var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
 
-        character.Name.ShouldBe("Joker");
+        character!.Name.ShouldBe("Joker");
     }
 
     [Theory]
@@ -119,7 +119,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem.Errors[field].ShouldBe(new[] { "Unknown character 'Unknown'." });
+        problem!.Errors[field].ShouldBe(new[] { "Unknown character 'Unknown'." });
     }
 
     [Theory]
@@ -160,7 +160,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem.Errors[field].ShouldBe(new[] { $"Must be a {field}" });
+        problem!.Errors[field].ShouldBe(new[] { $"Must be a {field}" });
     }
 
     [Theory]
@@ -201,7 +201,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem.Errors[field].ShouldBe(new[] { $"The {field} field is required." });
+        problem!.Errors[field].ShouldBe(new[] { $"The {field} field is required." });
     }
 
     [Fact]

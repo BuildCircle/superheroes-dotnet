@@ -6,6 +6,7 @@ internal class CharactersProvider(HttpClient client) : ICharactersProvider
 
     async Task<CharactersResponse> ICharactersProvider.GetCharactersAsync(CancellationToken ct)
     {
-        return await client.GetFromJsonAsync<CharactersResponse>(CharactersUri, ct);
+        return await client.GetFromJsonAsync<CharactersResponse>(CharactersUri, ct)
+            ?? throw new JsonException("Characters response was null.");
     }
 }

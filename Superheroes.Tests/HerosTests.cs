@@ -35,6 +35,6 @@ public class HerosTests
 
         var heroes = await response.Content.ReadFromJsonAsync<CharacterResponse[]>();
 
-        heroes.Select(h => h.Name).ShouldBe(new[] { "Batman" });
+        heroes!.Select(h => h.Name).ShouldBe(new[] { "Batman" });
     }
 }

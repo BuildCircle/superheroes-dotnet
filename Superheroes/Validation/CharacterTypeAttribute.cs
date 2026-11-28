@@ -3,7 +3,7 @@ namespace Superheroes.Validation;
 [AttributeUsage(AttributeTargets.Property)]
 internal class CharacterTypeAttribute(CharacterType type) : ValidationAttribute($"Must be a {type}")
 {
-    public override bool IsValid(object value)
+    public override bool IsValid(object? value)
     {
         return value switch
         {
