@@ -3,7 +3,7 @@ using Superheroes.Model;
 
 namespace Superheroes.Tests
 {
-    public class FakeCharactersProvider : ICharactersProvider
+    internal class FakeCharactersProvider : ICharactersProvider
     {
         CharactersResponse _response;
         Exception _exception;
