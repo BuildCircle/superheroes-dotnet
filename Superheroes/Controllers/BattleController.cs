@@ -9,13 +9,9 @@ namespace Superheroes.Controllers
     public class BattleController : Controller
     {
         [HandleDataRetrievalErrors]
+        [HandleModelValidationErrors]
         public ActionResult<CharacterResponse> Get(Battle battle)
         {
-            if(!ModelState.IsValid)
-            {
-                return ValidationProblem();
-            }
-
             var heroScore = battle.Hero.Score;
             if(battle.Hero.Weakness == battle.Villain.Name)
             {
