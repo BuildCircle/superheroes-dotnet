@@ -11,9 +11,8 @@ namespace Superheroes.Controllers
     {
         [HttpGet]
         [HandleDataRetrievalErrors]
-        [HandleModelValidationErrors(Order = 0)]
-        [ApplyWeakness(Order = 1)]
-        [CalculateWinner(Order = 2)]
+        [ApplyWeakness(Order = 0)]
+        [CalculateWinner(Order = 1)]
         public void Get([FromQuery] Battle _) { }
     }
 }
