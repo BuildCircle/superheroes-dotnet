@@ -6,6 +6,7 @@ namespace Superheroes.Controllers
     [Route("heroes")]
     public class HeroesController : Controller
     {
+        [HttpGet]
         [HandleDataRetrievalErrors]
         [ListHeroes]
         public void Get() { }

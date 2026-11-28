@@ -272,6 +272,20 @@ namespace Superheroes.Tests
         }
 
         [Fact]
+        public async Task ReturnsMethodNotAllowedForPost()
+        {
+            var charactersProvider = new FakeCharactersProvider();
+
+            using var factory = new SuperheroesFactory(charactersProvider);
+
+            var client = factory.CreateClient();
+
+            var response = await client.PostAsync("battle?hero=Batman&villain=Joker", null);
+
+            response.StatusCode.ShouldBe(HttpStatusCode.MethodNotAllowed);
+        }
+
+        [Fact]
         public async Task DoesNotReuseCharactersFromPreviousBattle()
         {
             var charactersProvider = new FakeCharactersProvider();

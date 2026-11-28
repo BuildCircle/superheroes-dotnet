@@ -8,6 +8,7 @@ namespace Superheroes.Controllers
     [Route("battle")]
     public class BattleController : Controller
     {
+        [HttpGet]
         [HandleDataRetrievalErrors]
         [HandleModelValidationErrors(Order = 0)]
         [ApplyWeakness(Order = 1)]
