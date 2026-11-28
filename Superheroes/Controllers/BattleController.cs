@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Superheroes.Filters;
 using Superheroes.Model;
 
 namespace Superheroes.Controllers
@@ -7,22 +8,10 @@ namespace Superheroes.Controllers
     [Route("battle")]
     public class BattleController(ICharactersProvider charactersProvider) : Controller
     {
+        [HandleDataRetrievalErrors]
         public async Task<ActionResult<CharacterResponse>> GetAsync(string hero, string villain, CancellationToken ct)
         {
-            CharactersResponse characters;
-            try
-            {
-                characters = await charactersProvider.GetCharactersAsync(ct);
-            }
-            catch (TaskCanceledException e) when (e.InnerException is TimeoutException)
-            {
-                return StatusCode(StatusCodes.Status504GatewayTimeout);
-            }
-            catch (Exception e) when (e is HttpRequestException or System.Text.Json.JsonException)
-            {
-                return StatusCode(StatusCodes.Status502BadGateway);
-            }
-
+            var characters = await charactersProvider.GetCharactersAsync(ct);
             CharacterResponse character1 = null;
             CharacterResponse character2 = null;
 
