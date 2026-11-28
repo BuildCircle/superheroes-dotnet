@@ -9,16 +9,11 @@ namespace Superheroes.Controllers
     public class BattleController : Controller
     {
         [HandleDataRetrievalErrors]
-        [HandleModelValidationErrors]
+        [HandleModelValidationErrors(Order = 0)]
+        [ApplyWeakness(Order = 1)]
         public ActionResult<CharacterResponse> Get(Battle battle)
         {
-            var heroScore = battle.Hero.Score;
-            if(battle.Hero.Weakness == battle.Villain.Name)
-            {
-                heroScore--;
-            }
-
-            if(heroScore > battle.Villain.Score)
+            if(battle.Hero.Score > battle.Villain.Score)
             {
                 return battle.Hero;
             }
