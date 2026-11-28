@@ -9,30 +9,30 @@ namespace Superheroes.Controllers
     public class BattleController : Controller
     {
         [HandleDataRetrievalErrors]
-        public ActionResult<CharacterResponse> Get(CharacterResponse hero, CharacterResponse villain)
+        public ActionResult<CharacterResponse> Get(Battle battle)
         {
-            if(hero is null || villain is null)
+            if(battle.Hero is null || battle.Villain is null)
             {
                 return NotFound();
             }
 
-            if(hero.Type != "hero" || villain.Type != "villain")
+            if(battle.Hero.Type != "hero" || battle.Villain.Type != "villain")
             {
                 return BadRequest();
             }
 
-            var heroScore = hero.Score;
-            if(hero.Weakness == villain.Name)
+            var heroScore = battle.Hero.Score;
+            if(battle.Hero.Weakness == battle.Villain.Name)
             {
                 heroScore--;
             }
 
-            if(heroScore > villain.Score)
+            if(heroScore > battle.Villain.Score)
             {
-                return hero;
+                return battle.Hero;
             }
 
-            return villain;
+            return battle.Villain;
         }
     }
 }
