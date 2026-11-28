@@ -1,8 +1,9 @@
 using System.Net.Http;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Superheroes.Model;
 
-namespace Superheroes
+namespace Superheroes.Services
 {
     internal class CharactersProvider : ICharactersProvider
     {

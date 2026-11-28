@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Superheroes.Model;
 
 namespace Superheroes.Tests
 {

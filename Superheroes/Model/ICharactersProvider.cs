@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace Superheroes
+namespace Superheroes.Model
 {
     public interface ICharactersProvider
     {

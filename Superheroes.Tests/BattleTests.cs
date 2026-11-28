@@ -6,6 +6,7 @@ using System.Net;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Microsoft.Extensions.DependencyInjection;
+using Superheroes.Model;
 
 namespace Superheroes.Tests
 {

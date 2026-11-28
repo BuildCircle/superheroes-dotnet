@@ -1,4 +1,5 @@
-using Superheroes;
+using Superheroes.Model;
+using Superheroes.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
