@@ -4,7 +4,7 @@ using Superheroes.Filters;
 namespace Superheroes.Controllers
 {
     [Route("heroes")]
-    public class HeroesController : Controller
+    public class HeroesController : ControllerBase
     {
         [HttpGet]
         [HandleDataRetrievalErrors]

@@ -6,7 +6,7 @@ using Superheroes.Model;
 namespace Superheroes.Controllers
 {
     [Route("battle")]
-    public class BattleController : Controller
+    public class BattleController : ControllerBase
     {
         [HttpGet]
         [HandleDataRetrievalErrors]
