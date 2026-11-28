@@ -114,8 +114,8 @@ public class BattleTests
     }
 
     [Theory]
-    [InlineData("Unknown", "Joker", "Hero")]
-    [InlineData("Batman", "Unknown", "Villain")]
+    [InlineData("Unknown", "Joker", "Hero", Label = "unknown hero")]
+    [InlineData("Batman", "Unknown", "Villain", Label = "unknown villain")]
     public async Task ReturnsBadRequestForUnknownCharacter(string hero, string villain, string field)
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -153,10 +153,10 @@ public class BattleTests
     }
 
     [Theory]
-    [InlineData("Joker", "Joker", "Hero")]
-    [InlineData("Batman", "Batman", "Villain")]
-    [InlineData("Joker", "Batman", "Hero")]
-    [InlineData("Joker", "Batman", "Villain")]
+    [InlineData("Joker", "Joker", "Hero", Label = "villain as hero")]
+    [InlineData("Batman", "Batman", "Villain", Label = "hero as villain")]
+    [InlineData("Joker", "Batman", "Hero", Label = "swapped, hero error")]
+    [InlineData("Joker", "Batman", "Villain", Label = "swapped, villain error")]
     public async Task ReturnsBadRequestForWrongCharacterType(string hero, string villain, string field)
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -194,10 +194,10 @@ public class BattleTests
     }
 
     [Theory]
-    [InlineData("battle?villain=Joker", "Hero")]
-    [InlineData("battle?hero=Batman", "Villain")]
-    [InlineData("battle", "Hero")]
-    [InlineData("battle", "Villain")]
+    [InlineData("battle?villain=Joker", "Hero", Label = "no hero")]
+    [InlineData("battle?hero=Batman", "Villain", Label = "no villain")]
+    [InlineData("battle", "Hero", Label = "neither, hero error")]
+    [InlineData("battle", "Villain", Label = "neither, villain error")]
     public async Task ReturnsBadRequestForMissingCharacter(string uri, string field)
     {
         var charactersProvider = new FakeCharactersProvider();
