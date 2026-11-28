@@ -4,7 +4,7 @@ internal class FakeCharactersProvider : ICharactersProvider
 {
     CharactersResponse response;
     Exception exception;
-    
+
     public void FakeResponse(CharactersResponse response)
     {
         this.response = response;
