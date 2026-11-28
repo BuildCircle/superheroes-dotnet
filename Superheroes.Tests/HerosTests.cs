@@ -4,8 +4,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using System.Threading.Tasks;
 using Shouldly;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Net.Http.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Superheroes.Model;
 
@@ -44,10 +43,9 @@ namespace Superheroes.Tests
 
             var response = await client.GetAsync("heroes");
 
-            var responseJson = await response.Content.ReadAsStringAsync();
-            var heroes = JsonConvert.DeserializeObject<JArray>(responseJson);
+            var heroes = await response.Content.ReadFromJsonAsync<CharacterResponse[]>();
 
-            heroes.Select(h => h.Value<string>("name")).ShouldBe(new[] { "Batman" });
+            heroes.Select(h => h.Name).ShouldBe(new[] { "Batman" });
         }
     }
 }

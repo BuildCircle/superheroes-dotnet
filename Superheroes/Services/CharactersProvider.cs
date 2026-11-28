@@ -1,6 +1,5 @@
 using System.Net.Http;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 using Superheroes.Model;
 
 namespace Superheroes.Services
@@ -12,10 +11,7 @@ namespace Superheroes.Services
 
         public async Task<CharactersResponse> GetCharacters()
         {
-            var response = await client.GetAsync(CharactersUri);
-
-            var responseJson = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<CharactersResponse>(responseJson);
+            return await client.GetFromJsonAsync<CharactersResponse>(CharactersUri);
         }
     }
 }

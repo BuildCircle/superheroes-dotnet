@@ -5,8 +5,7 @@ using Microsoft.AspNetCore.TestHost;
 using System.Threading.Tasks;
 using Shouldly;
 using System.Net;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Net.Http.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Superheroes.Model;
 
@@ -60,10 +59,9 @@ namespace Superheroes.Tests
             var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
             response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
-            var responseJson = await response.Content.ReadAsStringAsync();
-            var responseObject = JsonConvert.DeserializeObject<JObject>(responseJson);
+            var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
 
-            responseObject.Value<string>("name").ShouldBe("Batman");
+            character.Name.ShouldBe("Batman");
         }
 
         [Fact]
@@ -98,10 +96,9 @@ namespace Superheroes.Tests
             var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
             response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
-            var responseJson = await response.Content.ReadAsStringAsync();
-            var responseObject = JsonConvert.DeserializeObject<JObject>(responseJson);
+            var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
 
-            responseObject.Value<string>("name").ShouldBe("Joker");
+            character.Name.ShouldBe("Joker");
         }
 
         [Theory]
