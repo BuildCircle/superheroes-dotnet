@@ -5,15 +5,14 @@ using Superheroes.Model;
 
 namespace Superheroes.Services
 {
-    internal class CharactersProvider : ICharactersProvider
+    internal class CharactersProvider(HttpClient client) : ICharactersProvider
     {
         private const string CharactersUri = "https://s3.eu-west-2.amazonaws.com/build-circle/characters.json";
-        readonly HttpClient _client = new HttpClient();
         
 
         public async Task<CharactersResponse> GetCharacters()
         {
-            var response = await _client.GetAsync(CharactersUri);
+            var response = await client.GetAsync(CharactersUri);
 
             var responseJson = await response.Content.ReadAsStringAsync();
             return JsonConvert.DeserializeObject<CharactersResponse>(responseJson);
