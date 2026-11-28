@@ -2,18 +2,11 @@ namespace Superheroes.Tests;
 
 public class BattleTests
 {
-    private class SuperheroesFactory : WebApplicationFactory<Program>
+    private class SuperheroesFactory(ICharactersProvider charactersProvider) : WebApplicationFactory<Program>
     {
-        private readonly ICharactersProvider _charactersProvider;
-
-        public SuperheroesFactory(ICharactersProvider charactersProvider)
-        {
-            _charactersProvider = charactersProvider;
-        }
-
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            builder.ConfigureTestServices(services => services.AddSingleton(_charactersProvider));
+            builder.ConfigureTestServices(services => services.AddSingleton(charactersProvider));
         }
     }
 
