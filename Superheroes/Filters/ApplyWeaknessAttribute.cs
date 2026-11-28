@@ -1,17 +1,16 @@
-namespace Superheroes.Filters
+namespace Superheroes.Filters;
+
+internal class ApplyWeaknessAttribute : ActionFilterAttribute
 {
-    internal class ApplyWeaknessAttribute : ActionFilterAttribute
+    public override void OnActionExecuting(ActionExecutingContext context)
     {
-        public override void OnActionExecuting(ActionExecutingContext context)
+        var battle = context.ActionArguments.Values.OfType<Battle>().Single();
+
+        if (battle.Hero.Weakness != battle.Villain.Name)
         {
-            var battle = context.ActionArguments.Values.OfType<Battle>().Single();
-
-            if (battle.Hero.Weakness != battle.Villain.Name)
-            {
-                return;
-            }
-
-            battle.Hero.Score--;
+            return;
         }
+
+        battle.Hero.Score--;
     }
 }

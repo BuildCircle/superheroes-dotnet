@@ -1,12 +1,11 @@
-namespace Superheroes.Model
-{
-    [JsonConverter(typeof(JsonStringEnumConverter<CharacterType>))]
-    public enum CharacterType
-    {
-        [JsonStringEnumMemberName("hero")]
-        Hero,
+namespace Superheroes.Model;
 
-        [JsonStringEnumMemberName("villain")]
-        Villain
-    }
+[JsonConverter(typeof(JsonStringEnumConverter<CharacterType>))]
+public enum CharacterType
+{
+    [JsonStringEnumMemberName("hero")]
+    Hero,
+
+    [JsonStringEnumMemberName("villain")]
+    Villain
 }

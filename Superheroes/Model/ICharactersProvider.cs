@@ -1,7 +1,6 @@
-namespace Superheroes.Model
+namespace Superheroes.Model;
+
+public interface ICharactersProvider
 {
-    public interface ICharactersProvider
-    {
-        Task<CharactersResponse> GetCharactersAsync(CancellationToken ct);
-    }
+    Task<CharactersResponse> GetCharactersAsync(CancellationToken ct);
 }

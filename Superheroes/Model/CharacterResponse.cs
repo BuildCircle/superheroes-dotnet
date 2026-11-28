@@ -1,11 +1,10 @@
-namespace Superheroes.Model
+namespace Superheroes.Model;
+
+[ModelBinder(typeof(CharacterBinder))]
+public class CharacterResponse
 {
-    [ModelBinder(typeof(CharacterBinder))]
-    public class CharacterResponse
-    {
-        public string Name { get; set; }
-        public double Score { get; set; }
-        public CharacterType Type { get; set; }
-        public string Weakness { get; set; }
-    }
+    public string Name { get; set; }
+    public double Score { get; set; }
+    public CharacterType Type { get; set; }
+    public string Weakness { get; set; }
 }

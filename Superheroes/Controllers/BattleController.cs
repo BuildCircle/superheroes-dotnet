@@ -1,13 +1,12 @@
-namespace Superheroes.Controllers
+namespace Superheroes.Controllers;
+
+[ApiController]
+[Route("battle")]
+public class BattleController : ControllerBase
 {
-    [ApiController]
-    [Route("battle")]
-    public class BattleController : ControllerBase
-    {
-        [HttpGet]
-        [HandleDataRetrievalErrors]
-        [ApplyWeakness(Order = 0)]
-        [CalculateWinner(Order = 1)]
-        public void Get([FromQuery] Battle _) { }
-    }
+    [HttpGet]
+    [HandleDataRetrievalErrors]
+    [ApplyWeakness(Order = 0)]
+    [CalculateWinner(Order = 1)]
+    public void Get([FromQuery] Battle _) { }
 }

@@ -1,7 +1,6 @@
-namespace Superheroes.Model
+namespace Superheroes.Model;
+
+public class CharactersResponse
 {
-    public class CharactersResponse
-    {
-        public CharacterResponse[] Items { get; set; }
-    }
+    public CharacterResponse[] Items { get; set; }
 }
