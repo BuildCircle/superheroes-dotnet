@@ -5,6 +5,7 @@ using Superheroes.Model;
 
 namespace Superheroes.Controllers
 {
+    [ApiController]
     [Route("battle")]
     public class BattleController : ControllerBase
     {
@@ -13,6 +14,6 @@ namespace Superheroes.Controllers
         [HandleModelValidationErrors(Order = 0)]
         [ApplyWeakness(Order = 1)]
         [CalculateWinner(Order = 2)]
-        public void Get(Battle _) { }
+        public void Get([FromQuery] Battle _) { }
     }
 }
