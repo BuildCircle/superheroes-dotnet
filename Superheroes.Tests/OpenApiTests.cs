@@ -19,6 +19,19 @@ public class OpenApiTests
         content.ShouldContain("\"/heroes\"");
     }
 
+    [Fact]
+    public async Task ServesUi()
+    {
+        using var factory = new SuperheroesFactory(new FakeCharactersProvider());
+
+        var client = factory.CreateClient();
+
+        var response = await client.GetAsync("swagger");
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        response.Content.Headers.ContentType!.MediaType.ShouldBe("text/html");
+    }
+
     [Theory]
     [InlineData("Hero")]
     [InlineData("Villain")]
