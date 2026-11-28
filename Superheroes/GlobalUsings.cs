@@ -1,11 +1,15 @@
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.AspNetCore.Mvc.Filters;
 global using Microsoft.AspNetCore.Mvc.ModelBinding;
+global using Microsoft.AspNetCore.OpenApi;
+global using Microsoft.OpenApi;
 global using Superheroes.Binding;
 global using Superheroes.Filters;
 global using Superheroes.Model;
+global using Superheroes.OpenApi;
 global using Superheroes.Services;
 global using Superheroes.Validation;
+global using System.ComponentModel;
 global using System.ComponentModel.DataAnnotations;
 global using System.Text.Json;
 global using System.Text.Json.Serialization;

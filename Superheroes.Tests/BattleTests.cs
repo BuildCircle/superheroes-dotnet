@@ -231,7 +231,7 @@ public class BattleTests
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
 
-        problem!.Errors[field].ShouldBe([$"The {field} field is required."]);
+        problem!.Errors[field].ShouldBe([$"A value for the '{field}' parameter or property was not provided."]);
     }
 
     [Fact]

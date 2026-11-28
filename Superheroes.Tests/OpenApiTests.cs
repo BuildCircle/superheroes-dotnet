@@ -1,0 +1,40 @@
+namespace Superheroes.Tests;
+
+public class OpenApiTests
+{
+    [Fact]
+    public async Task DescribesEndpoints()
+    {
+        using var factory = new SuperheroesFactory(new FakeCharactersProvider());
+
+        var client = factory.CreateClient();
+
+        var response = await client.GetAsync("openapi/v1.json");
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var content = await response.Content.ReadAsStringAsync();
+
+        content.ShouldContain("\"/battle\"");
+        content.ShouldContain("\"/heroes\"");
+    }
+
+    [Theory]
+    [InlineData("Hero")]
+    [InlineData("Villain")]
+    public async Task DescribesCharacterParametersAsRequiredNames(string name)
+    {
+        using var factory = new SuperheroesFactory(new FakeCharactersProvider());
+
+        var client = factory.CreateClient();
+
+        using var document = await JsonDocument.ParseAsync(await client.GetStreamAsync("openapi/v1.json"));
+
+        var parameter = document.RootElement
+            .GetProperty("paths").GetProperty("/battle").GetProperty("get").GetProperty("parameters")
+            .EnumerateArray().Single(p => p.GetProperty("name").GetString() == name);
+
+        parameter.GetProperty("required").GetBoolean().ShouldBeTrue();
+        parameter.GetProperty("schema").GetProperty("type").GetString().ShouldBe("string");
+    }
+}

@@ -15,6 +15,7 @@ internal class CharacterBinder(ICharactersProvider charactersProvider) : IModelB
         if (character is null)
         {
             bindingContext.ModelState.TryAddModelError(bindingContext.ModelName, $"Unknown character '{name}'.");
+            bindingContext.Result = ModelBindingResult.Success(null);
             return;
         }
 
