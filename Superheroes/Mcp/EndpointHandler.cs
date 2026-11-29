@@ -18,6 +18,7 @@ internal class EndpointHandler(EndpointDataSource endpointDataSource, IServiceSc
         context.Request.Path = uri.AbsolutePath;
         context.Request.QueryString = new QueryString(uri.Query);
         context.Response.Body = new MemoryStream();
+        context.Items[BattleMetrics.ChannelKey] = "mcp";
         context.SetEndpoint(endpoint);
 
         await endpoint.RequestDelegate!(context);

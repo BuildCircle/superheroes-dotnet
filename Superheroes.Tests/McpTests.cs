@@ -165,7 +165,8 @@ public class McpTests
         result.Content.OfType<TextContentBlock>().Single().Text.ShouldContain("Batman and Joker have equal scores, and ties are not implemented.");
     }
 
-    private static Task<McpClient> CreateClientAsync(SuperheroesFactory factory)
+
+    internal static Task<McpClient> CreateClientAsync(SuperheroesFactory factory)
     {
         var options = new HttpClientTransportOptions { Endpoint = new Uri(factory.Server.BaseAddress, "mcp") };
 
