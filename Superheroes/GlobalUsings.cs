@@ -1,3 +1,5 @@
+global using Microsoft.AspNetCore.Hosting.Server;
+global using Microsoft.AspNetCore.Hosting.Server.Features;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.AspNetCore.Mvc.Filters;
 global using Microsoft.AspNetCore.Mvc.ModelBinding;
@@ -24,7 +26,5 @@ global using System.ComponentModel;
 global using System.ComponentModel.DataAnnotations;
 global using System.Diagnostics;
 global using System.Diagnostics.Metrics;
-global using System.Net;
-global using System.Net.Http.Headers;
 global using System.Text.Json;
 global using System.Text.Json.Serialization;

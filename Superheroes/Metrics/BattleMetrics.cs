@@ -6,7 +6,9 @@ internal class BattleMetrics(IMeterFactory meterFactory)
 
     public static readonly object WeaknessAppliedKey = new();
 
-    public static readonly object ChannelKey = new();
+    public const string ChannelHeader = "Superheroes-Channel";
+
+    public const string McpChannel = "mcp";
 
     private readonly Counter<long> battles = meterFactory.Create(MeterName).CreateCounter<long>("superheroes.battles", "{battle}", "Battles requested, by outcome and characters.");
 

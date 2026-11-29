@@ -5,6 +5,23 @@ internal class SuperheroesTools(IHttpClientFactory httpClientFactory)
 {
     public const string HttpClientName = nameof(SuperheroesTools);
 
+    public static Uri? ServerAddress(IServiceProvider services)
+    {
+        if (services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()?.Addresses.FirstOrDefault() is not { } address)
+        {
+            return null;
+        }
+
+        var builder = new UriBuilder(address.Replace("://+", "://localhost").Replace("://*", "://localhost"));
+
+        if (builder.Host is "[::]" or "0.0.0.0")
+        {
+            builder.Host = "localhost";
+        }
+
+        return builder.Uri;
+    }
+
     [McpServerTool(Name = "battle", ReadOnly = true, UseStructuredContent = true)]
     [Description("Battle a hero against a villain and return the winner. A hero loses one point when the villain is its weakness.")]
     public Task<CharacterResponse> BattleAsync(
