@@ -2,6 +2,7 @@ global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.AspNetCore.Mvc.Filters;
 global using Microsoft.AspNetCore.Mvc.ModelBinding;
 global using Microsoft.AspNetCore.OpenApi;
+global using Microsoft.Extensions.Caching.Hybrid;
 global using Microsoft.OpenApi;
 global using ModelContextProtocol;
 global using ModelContextProtocol.Server;
