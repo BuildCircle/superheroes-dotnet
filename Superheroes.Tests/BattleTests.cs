@@ -113,7 +113,7 @@ public class BattleTests
         character!.Name.ShouldBe("Batman");
     }
 
-    [Theory]
+    [Theory(DisplayName = "Unknown character returns 400")]
     [InlineData("Unknown", "Joker", "Hero", Label = "unknown hero")]
     [InlineData("Batman", "Unknown", "Villain", Label = "unknown villain")]
     public async Task ReturnsBadRequestForUnknownCharacter(string hero, string villain, string field)
@@ -152,7 +152,7 @@ public class BattleTests
         problem!.Errors[field].ShouldBe(["Unknown character 'Unknown'."]);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Character of the wrong type returns 400")]
     [InlineData("Joker", "Joker", "Hero", Label = "villain as hero")]
     [InlineData("Batman", "Batman", "Villain", Label = "hero as villain")]
     [InlineData("Joker", "Batman", "Hero", Label = "swapped, hero error")]
@@ -193,7 +193,7 @@ public class BattleTests
         problem!.Errors[field].ShouldBe([$"Must be a {field}"]);
     }
 
-    [Theory]
+    [Theory(DisplayName = "Missing character returns 400")]
     [InlineData("battle?villain=Joker", "Hero", Label = "no hero")]
     [InlineData("battle?hero=Batman", "Villain", Label = "no villain")]
     [InlineData("battle", "Hero", Label = "neither, hero error")]

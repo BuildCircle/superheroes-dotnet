@@ -47,7 +47,7 @@ public class OpenApiTests
         response.Content.Headers.ContentType!.MediaType.ShouldBe("text/html");
     }
 
-    [Theory]
+    [Theory(DisplayName = "OpenAPI describes character parameters as required names")]
     [InlineData("Hero")]
     [InlineData("Villain")]
     public async Task DescribesCharacterParametersAsRequiredNames(string name)

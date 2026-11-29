@@ -16,7 +16,7 @@ public class McpTests
         tools.Select(tool => tool.Name).ShouldBe(["battle", "list_heroes"], ignoreOrder: true);
     }
 
-    [Theory]
+    [Theory(DisplayName = "MCP tool describes its output")]
     [InlineData("battle")]
     [InlineData("list_heroes")]
     public async Task DescribesOutput(string name)
