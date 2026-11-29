@@ -2,7 +2,7 @@ namespace Superheroes.Tests;
 
 public class HerosTests
 {
-    [Fact]
+    [Fact(DisplayName = "Heroes lists only heroes")]
     public async Task CanGetHeros()
     {
         var charactersProvider = new FakeCharactersProvider();

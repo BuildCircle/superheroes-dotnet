@@ -2,7 +2,7 @@ namespace Superheroes.Tests;
 
 public class CharactersProviderTests
 {
-    [Fact]
+    [Fact(DisplayName = "Characters are fetched once and cached")]
     public async Task FetchesCharactersOnce()
     {
         var handler = new CharactersHandler();
@@ -18,7 +18,7 @@ public class CharactersProviderTests
         handler.Calls.ShouldBe(1);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Failed fetches are not cached")]
     public async Task DoesNotCacheFailures()
     {
         var handler = new CharactersHandler { FailFirst = true };

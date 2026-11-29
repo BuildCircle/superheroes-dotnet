@@ -2,7 +2,7 @@ namespace Superheroes.Tests;
 
 public class McpTests
 {
-    [Fact]
+    [Fact(DisplayName = "MCP lists the battle and heroes tools")]
     public async Task ListsTools()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -32,7 +32,7 @@ public class McpTests
         schema.ShouldContain("Strength of the character.");
     }
 
-    [Fact]
+    [Fact(DisplayName = "MCP battle returns the winner")]
     public async Task Battles()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -67,7 +67,7 @@ public class McpTests
         result.Content.OfType<TextContentBlock>().Single().Text.ShouldContain("\"name\":\"Joker\"");
     }
 
-    [Fact]
+    [Fact(DisplayName = "MCP lists only heroes")]
     public async Task ListsHeroes()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -102,7 +102,7 @@ public class McpTests
         text.ShouldNotContain("Joker");
     }
 
-    [Fact]
+    [Fact(DisplayName = "MCP reports an unknown character as a tool error")]
     public async Task ReportsUnknownCharacter()
     {
         var charactersProvider = new FakeCharactersProvider();

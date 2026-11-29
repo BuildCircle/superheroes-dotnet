@@ -2,7 +2,7 @@ namespace Superheroes.Tests;
 
 public class OpenApiTests
 {
-    [Fact]
+    [Fact(DisplayName = "OpenAPI describes both endpoints")]
     public async Task DescribesEndpoints()
     {
         using var factory = new SuperheroesFactory(new FakeCharactersProvider());
@@ -19,7 +19,7 @@ public class OpenApiTests
         content.ShouldContain("\"/heroes\"");
     }
 
-    [Fact]
+    [Fact(DisplayName = "OpenAPI has a title, a description and tag descriptions")]
     public async Task DescribesDocumentAndTags()
     {
         using var factory = new SuperheroesFactory(new FakeCharactersProvider());
@@ -34,7 +34,7 @@ public class OpenApiTests
         root.GetProperty("tags").EnumerateArray().ShouldAllBe(tag => !string.IsNullOrEmpty(tag.GetProperty("description").GetString()));
     }
 
-    [Fact]
+    [Fact(DisplayName = "Swagger UI is served")]
     public async Task ServesUi()
     {
         using var factory = new SuperheroesFactory(new FakeCharactersProvider());

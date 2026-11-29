@@ -2,7 +2,7 @@ namespace Superheroes.Tests;
 
 public class BattleTests
 {
-    [Fact]
+    [Fact(DisplayName = "Can get heroes")]
     public async Task CanGetHeros()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -38,7 +38,7 @@ public class BattleTests
         character!.Name.ShouldBe("Batman");
     }
 
-    [Fact]
+    [Fact(DisplayName = "Hero loses a point against its weakness")]
     public async Task HeroLosesPointAgainstWeakness()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -75,7 +75,7 @@ public class BattleTests
         character!.Name.ShouldBe("Joker");
     }
 
-    [Fact]
+    [Fact(DisplayName = "Weakness does not build up across battles")]
     public async Task DoesNotAccumulateWeaknessAcrossBattles()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -234,7 +234,7 @@ public class BattleTests
         problem!.Errors[field].ShouldBe([$"A value for the '{field}' parameter or property was not provided."]);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Unavailable character data returns 502")]
     public async Task ReturnsBadGatewayWhenCharactersUnavailable()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -250,7 +250,7 @@ public class BattleTests
         response.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Invalid character data returns 502")]
     public async Task ReturnsBadGatewayWhenCharactersInvalid()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -266,7 +266,7 @@ public class BattleTests
         response.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Character data timeout returns 504")]
     public async Task ReturnsGatewayTimeoutWhenCharactersTimeOut()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -282,7 +282,7 @@ public class BattleTests
         response.StatusCode.ShouldBe(HttpStatusCode.GatewayTimeout);
     }
 
-    [Fact]
+    [Fact(DisplayName = "POST returns 405")]
     public async Task ReturnsMethodNotAllowedForPost()
     {
         var charactersProvider = new FakeCharactersProvider();
@@ -296,7 +296,7 @@ public class BattleTests
         response.StatusCode.ShouldBe(HttpStatusCode.MethodNotAllowed);
     }
 
-    [Fact]
+    [Fact(DisplayName = "Battles do not reuse characters from earlier battles")]
     public async Task DoesNotReuseCharactersFromPreviousBattle()
     {
         var charactersProvider = new FakeCharactersProvider();
