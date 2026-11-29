@@ -30,9 +30,9 @@ public class HerosTests
             ]
         });
 
-        var response = await client.GetAsync("heroes");
+        var response = await client.GetAsync("heroes", TestContext.Current.CancellationToken);
 
-        var heroes = await response.Content.ReadFromJsonAsync<CharacterResponse[]>();
+        var heroes = await response.Content.ReadFromJsonAsync<CharacterResponse[]>(TestContext.Current.CancellationToken);
 
         heroes!.Select(h => h.Name).ShouldBe(["Batman"]);
     }

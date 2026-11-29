@@ -30,10 +30,10 @@ public class BattleTests
             ]
         });
 
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
-        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
+        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>(TestContext.Current.CancellationToken);
 
         character!.Name.ShouldBe("Batman");
     }
@@ -67,10 +67,10 @@ public class BattleTests
             ]
         });
 
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
-        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
+        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>(TestContext.Current.CancellationToken);
 
         character!.Name.ShouldBe("Joker");
     }
@@ -104,11 +104,11 @@ public class BattleTests
             ]
         });
 
-        await client.GetAsync("battle?hero=Batman&villain=Joker");
+        await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
-        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>();
+        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>(TestContext.Current.CancellationToken);
 
         character!.Name.ShouldBe("Batman");
     }
@@ -143,11 +143,11 @@ public class BattleTests
             ]
         });
 
-        var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
+        var response = await client.GetAsync($"battle?hero={hero}&villain={villain}", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
-        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(TestContext.Current.CancellationToken);
 
         problem!.Errors[field].ShouldBe(["Unknown character 'Unknown'."]);
     }
@@ -184,11 +184,11 @@ public class BattleTests
             ]
         });
 
-        var response = await client.GetAsync($"battle?hero={hero}&villain={villain}");
+        var response = await client.GetAsync($"battle?hero={hero}&villain={villain}", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
-        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(TestContext.Current.CancellationToken);
 
         problem!.Errors[field].ShouldBe([$"Must be a {field}"]);
     }
@@ -225,11 +225,11 @@ public class BattleTests
             ]
         });
 
-        var response = await client.GetAsync(uri);
+        var response = await client.GetAsync(uri, TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
-        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(TestContext.Current.CancellationToken);
 
         problem!.Errors[field].ShouldBe([$"A value for the '{field}' parameter or property was not provided."]);
     }
@@ -245,7 +245,7 @@ public class BattleTests
 
         charactersProvider.FakeException(new HttpRequestException());
 
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
     }
@@ -261,7 +261,7 @@ public class BattleTests
 
         charactersProvider.FakeException(new System.Text.Json.JsonException());
 
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
     }
@@ -277,7 +277,7 @@ public class BattleTests
 
         charactersProvider.FakeException(new TaskCanceledException(null, new TimeoutException()));
 
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.GatewayTimeout);
     }
@@ -291,7 +291,7 @@ public class BattleTests
 
         var client = factory.CreateClient();
 
-        var response = await client.PostAsync("battle?hero=Batman&villain=Joker", null);
+        var response = await client.PostAsync("battle?hero=Batman&villain=Joker", null, TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.MethodNotAllowed);
     }
@@ -324,11 +324,11 @@ public class BattleTests
             ]
         });
 
-        await client.GetAsync("battle?hero=Batman&villain=Joker");
+        await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
-        var response = await client.GetAsync("battle?hero=Unknown&villain=Joker");
+        var response = await client.GetAsync("battle?hero=Unknown&villain=Joker", TestContext.Current.CancellationToken);
 
-        var content = await response.Content.ReadAsStringAsync();
+        var content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         content.ShouldNotContain("Batman");
     }
 }

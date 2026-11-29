@@ -11,8 +11,8 @@ public class CharactersProviderTests
 
         var client = factory.CreateClient();
 
-        await client.GetAsync("battle?hero=Batman&villain=Joker");
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         handler.Calls.ShouldBe(1);
@@ -27,8 +27,8 @@ public class CharactersProviderTests
 
         var client = factory.CreateClient();
 
-        var failed = await client.GetAsync("battle?hero=Batman&villain=Joker");
-        var response = await client.GetAsync("battle?hero=Batman&villain=Joker");
+        var failed = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
 
         failed.StatusCode.ShouldBe(HttpStatusCode.BadGateway);
         response.StatusCode.ShouldBe(HttpStatusCode.OK);

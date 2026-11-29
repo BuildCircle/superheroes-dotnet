@@ -11,7 +11,7 @@ public class McpTests
 
         await using var client = await CreateClientAsync(factory);
 
-        var tools = await client.ListToolsAsync();
+        var tools = await client.ListToolsAsync(cancellationToken: TestContext.Current.CancellationToken);
 
         tools.Select(tool => tool.Name).ShouldBe(["battle", "list_heroes"], ignoreOrder: true);
     }
@@ -25,7 +25,7 @@ public class McpTests
 
         await using var client = await CreateClientAsync(factory);
 
-        var tool = (await client.ListToolsAsync()).Single(tool => tool.Name == name);
+        var tool = (await client.ListToolsAsync(cancellationToken: TestContext.Current.CancellationToken)).Single(tool => tool.Name == name);
 
         var schema = tool.ProtocolTool.OutputSchema!.Value.GetRawText();
         schema.ShouldContain("Name of the character.");
@@ -61,7 +61,7 @@ public class McpTests
 
         await using var client = await CreateClientAsync(factory);
 
-        var result = await client.CallToolAsync("battle", new Dictionary<string, object?> { ["hero"] = "Batman", ["villain"] = "Joker" });
+        var result = await client.CallToolAsync("battle", new Dictionary<string, object?> { ["hero"] = "Batman", ["villain"] = "Joker" }, cancellationToken: TestContext.Current.CancellationToken);
 
         result.IsError.ShouldNotBe(true);
         result.Content.OfType<TextContentBlock>().Single().Text.ShouldContain("\"name\":\"Joker\"");
@@ -95,7 +95,7 @@ public class McpTests
 
         await using var client = await CreateClientAsync(factory);
 
-        var result = await client.CallToolAsync("list_heroes");
+        var result = await client.CallToolAsync("list_heroes", cancellationToken: TestContext.Current.CancellationToken);
 
         var text = result.Content.OfType<TextContentBlock>().Single().Text;
         text.ShouldContain("\"name\":\"Batman\"");
@@ -124,7 +124,7 @@ public class McpTests
 
         await using var client = await CreateClientAsync(factory);
 
-        var result = await client.CallToolAsync("battle", new Dictionary<string, object?> { ["hero"] = "Nobody", ["villain"] = "Joker" });
+        var result = await client.CallToolAsync("battle", new Dictionary<string, object?> { ["hero"] = "Nobody", ["villain"] = "Joker" }, cancellationToken: TestContext.Current.CancellationToken);
 
         result.IsError.ShouldBe(true);
         result.Content.OfType<TextContentBlock>().Single().Text.ShouldContain("Unknown character 'Nobody'.");
@@ -134,6 +134,6 @@ public class McpTests
     {
         var options = new HttpClientTransportOptions { Endpoint = new Uri(factory.Server.BaseAddress, "mcp") };
 
-        return McpClient.CreateAsync(new HttpClientTransport(options, factory.CreateClient()));
+        return McpClient.CreateAsync(new HttpClientTransport(options, factory.CreateClient()), cancellationToken: TestContext.Current.CancellationToken);
     }
 }
