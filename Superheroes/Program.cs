@@ -5,6 +5,7 @@ builder.Services.AddOpenApi(options => options.AddOperationTransformer<Character
 builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options => options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
 builder.Services.AddHybridCache();
 builder.Services.AddHttpClient<ICharactersProvider, CharactersProvider>();
+builder.Services.AddSingleton<BattleMetrics>();
 builder.Services.AddHealthChecks()
     .AddCheck<CharactersHealthCheck>("characters", tags: ["ready"]);
 builder.Services.AddTransient<EndpointHandler>();
