@@ -16,6 +16,7 @@ global using OpenTelemetry.Trace;
 global using Superheroes.Binding;
 global using Superheroes.Filters;
 global using Superheroes.Health;
+global using Superheroes.Logging;
 global using Superheroes.Mcp;
 global using Superheroes.Metrics;
 global using Superheroes.Model;

@@ -1,7 +1,7 @@
 namespace Superheroes.Mcp;
 
 [McpServerToolType]
-internal class SuperheroesTools(IHttpClientFactory httpClientFactory)
+internal class SuperheroesTools(IHttpClientFactory httpClientFactory, ILogger<SuperheroesTools> logger)
 {
     public const string HttpClientName = nameof(SuperheroesTools);
 
@@ -45,12 +45,17 @@ internal class SuperheroesTools(IHttpClientFactory httpClientFactory)
 
         if (response.IsSuccessStatusCode)
         {
+            logger.ToolRequestSucceeded(uri);
+
             return (await response.Content.ReadFromJsonAsync<T>(ct))!;
         }
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(ct);
         var errors = problem?.Errors.SelectMany(error => error.Value).ToArray() ?? [];
 
-        throw new McpException(errors.Length > 0 ? string.Join(" ", errors) : problem?.Detail ?? problem?.Title ?? response.ReasonPhrase ?? "The request failed.");
+        var error = errors.Length > 0 ? string.Join(" ", errors) : problem?.Detail ?? problem?.Title ?? response.ReasonPhrase ?? "The request failed.";
+        logger.ToolRequestFailed(uri, (int)response.StatusCode, error);
+
+        throw new McpException(error);
     }
 }
