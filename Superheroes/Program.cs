@@ -5,6 +5,8 @@ builder.Services.AddOpenApi(options => options.AddOperationTransformer<Character
 builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options => options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
 builder.Services.AddHybridCache();
 builder.Services.AddHttpClient<ICharactersProvider, CharactersProvider>();
+builder.Services.AddHealthChecks()
+    .AddCheck<CharactersHealthCheck>("characters", tags: ["ready"]);
 builder.Services.AddTransient<EndpointHandler>();
 builder.Services.AddHttpClient(SuperheroesTools.HttpClientName, client => client.BaseAddress = new Uri("http://localhost/"))
     .ConfigurePrimaryHttpMessageHandler<EndpointHandler>();
@@ -22,6 +24,8 @@ if (app.Environment.IsDevelopment())
 app.MapOpenApi();
 app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Superheroes"));
 app.MapControllers();
+app.MapHealthChecks("/health/live", new() { Predicate = _ => false });
+app.MapHealthChecks("/health/ready", new() { Predicate = check => check.Tags.Contains("ready") });
 app.MapMcp("/mcp");
 
 app.Run();
