@@ -282,6 +282,83 @@ public class BattleTests
         response.StatusCode.ShouldBe(HttpStatusCode.GatewayTimeout);
     }
 
+
+    [Theory(DisplayName = "Equal scores return 501")]
+    [InlineData(8.5, null, Label = "equal scores")]
+    [InlineData(9.5, "Joker", Label = "equal after weakness")]
+    public async Task ReturnsNotImplementedForTie(double heroScore, string? weakness)
+    {
+        var charactersProvider = new FakeCharactersProvider();
+
+        using var factory = new SuperheroesFactory(charactersProvider);
+
+        var client = factory.CreateClient();
+
+        charactersProvider.FakeResponse(new CharactersResponse
+        {
+            Items =
+            [
+                new CharacterResponse
+                {
+                    Name = "Batman",
+                    Score = heroScore,
+                    Type = CharacterType.Hero,
+                    Weakness = weakness
+                },
+                new CharacterResponse
+                {
+                    Name = "Joker",
+                    Score = 8.5,
+                    Type = CharacterType.Villain
+                }
+            ]
+        });
+
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
+
+        response.StatusCode.ShouldBe(HttpStatusCode.NotImplemented);
+        response.Content.Headers.ContentType!.MediaType.ShouldBe("application/problem+json");
+
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>(TestContext.Current.CancellationToken);
+
+        problem!.Detail.ShouldBe("Batman and Joker have equal scores, and ties are not implemented.");
+    }
+
+    [Fact(DisplayName = "Slightly higher score wins")]
+    public async Task SlightlyHigherScoreWins()
+    {
+        var charactersProvider = new FakeCharactersProvider();
+
+        using var factory = new SuperheroesFactory(charactersProvider);
+
+        var client = factory.CreateClient();
+
+        charactersProvider.FakeResponse(new CharactersResponse
+        {
+            Items =
+            [
+                new CharacterResponse
+                {
+                    Name = "Batman",
+                    Score = 8.5000001,
+                    Type = CharacterType.Hero
+                },
+                new CharacterResponse
+                {
+                    Name = "Joker",
+                    Score = 8.5,
+                    Type = CharacterType.Villain
+                }
+            ]
+        });
+
+        var response = await client.GetAsync("battle?hero=Batman&villain=Joker", TestContext.Current.CancellationToken);
+
+        var character = await response.Content.ReadFromJsonAsync<CharacterResponse>(TestContext.Current.CancellationToken);
+
+        character!.Name.ShouldBe("Batman");
+    }
+
     [Fact(DisplayName = "POST returns 405")]
     public async Task ReturnsMethodNotAllowedForPost()
     {

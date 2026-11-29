@@ -34,6 +34,6 @@ internal class SuperheroesTools(IHttpClientFactory httpClientFactory)
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(ct);
         var errors = problem?.Errors.SelectMany(error => error.Value).ToArray() ?? [];
 
-        throw new McpException(errors.Length > 0 ? string.Join(" ", errors) : problem?.Title ?? response.ReasonPhrase ?? "The request failed.");
+        throw new McpException(errors.Length > 0 ? string.Join(" ", errors) : problem?.Detail ?? problem?.Title ?? response.ReasonPhrase ?? "The request failed.");
     }
 }
